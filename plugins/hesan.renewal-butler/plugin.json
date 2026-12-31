@@ -1,0 +1,357 @@
+{
+  "id": "hesan.renewal-butler",
+  "name": "续费管家",
+  "titleAccent": "管家",
+  "author": "鹤三",
+  "version": "1.2.0",
+  "api": 1,
+  "runtime": "js",
+  "entry": "main.js",
+  "cover": "cover.png",
+  "owner": "status",
+  "capabilities": [
+    "status.page",
+    "status.canvas",
+    "card",
+    "calendar.marker",
+    "island.pinned",
+    "action",
+    "notice",
+    "settings",
+    "storage",
+    "timer"
+  ],
+  "refreshSeconds": 300,
+  "dataVersion": 1,
+  "permissions": {},
+  "navigationIcon": {
+    "path": "M6 4H18V20L15 18L12 20L9 18L6 20Z M9 9H15 M9 13H13",
+    "background": "#5B6CFF"
+  },
+  "statusLayout": {
+    "components": [
+      {
+        "type": "state"
+      },
+      {
+        "type": "summary"
+      },
+      {
+        "type": "progress",
+        "variant": "bar"
+      },
+      {
+        "type": "metrics",
+        "columns": 2
+      },
+      {
+        "type": "alert"
+      },
+      {
+        "type": "canvas"
+      },
+      {
+        "type": "list"
+      },
+      {
+        "type": "actions"
+      },
+      {
+        "type": "text"
+      }
+    ],
+    "style": {
+      "accent": "#5B6CFF",
+      "density": "comfortable",
+      "surface": "card",
+      "emphasis": "normal",
+      "icon": "calendar"
+    }
+  },
+  "settings": [
+    {
+      "key": "items",
+      "label": "续费项目",
+      "type": "list",
+      "maxItems": 20,
+      "default": "[{\"name\":\"视频会员\",\"amount\":\"25\",\"currency\":\"CNY\",\"cycle\":\"monthly\",\"start\":\"2026-01-01\",\"autopay\":\"auto\",\"state\":\"active\"},{\"name\":\"云盘存储\",\"amount\":\"68\",\"currency\":\"CNY\",\"cycle\":\"yearly\",\"start\":\"2026-01-15\",\"autopay\":\"auto\",\"state\":\"active\"}]",
+      "item": [
+        {
+          "key": "name",
+          "label": "名称",
+          "type": "text",
+          "default": "视频会员"
+        },
+        {
+          "key": "amount",
+          "label": "金额",
+          "type": "text",
+          "default": "25"
+        },
+        {
+          "key": "currency",
+          "label": "币种",
+          "type": "choice",
+          "default": "CNY",
+          "choices": [
+            {
+              "value": "CNY",
+              "label": "人民币 ¥"
+            },
+            {
+              "value": "USD",
+              "label": "美元 $"
+            },
+            {
+              "value": "EUR",
+              "label": "欧元 €"
+            },
+            {
+              "value": "JPY",
+              "label": "日元 JP¥"
+            },
+            {
+              "value": "HKD",
+              "label": "港币 HK$"
+            },
+            {
+              "value": "GBP",
+              "label": "英镑 £"
+            }
+          ]
+        },
+        {
+          "key": "cycle",
+          "label": "周期",
+          "type": "choice",
+          "default": "monthly",
+          "choices": [
+            {
+              "value": "monthly",
+              "label": "每月"
+            },
+            {
+              "value": "quarterly",
+              "label": "每季度"
+            },
+            {
+              "value": "semiannual",
+              "label": "每半年"
+            },
+            {
+              "value": "yearly",
+              "label": "每年"
+            },
+            {
+              "value": "weekly",
+              "label": "每周"
+            },
+            {
+              "value": "once",
+              "label": "一次性"
+            }
+          ]
+        },
+        {
+          "key": "start",
+          "label": "首次到期日",
+          "type": "date",
+          "default": "2026-01-01"
+        },
+        {
+          "key": "autopay",
+          "label": "扣款方式",
+          "type": "choice",
+          "default": "auto",
+          "choices": [
+            {
+              "value": "auto",
+              "label": "自动续费"
+            },
+            {
+              "value": "manual",
+              "label": "手动续费"
+            }
+          ]
+        },
+        {
+          "key": "state",
+          "label": "状态",
+          "type": "choice",
+          "default": "active",
+          "choices": [
+            {
+              "value": "active",
+              "label": "在管"
+            },
+            {
+              "value": "cancelled",
+              "label": "已取消"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "base_currency",
+      "label": "基准货币（默认人民币）",
+      "type": "choice",
+      "default": "CNY",
+      "choices": [
+        {
+          "value": "CNY",
+          "label": "人民币 ¥"
+        },
+        {
+          "value": "USD",
+          "label": "美元 $"
+        },
+        {
+          "value": "EUR",
+          "label": "欧元 €"
+        },
+        {
+          "value": "JPY",
+          "label": "日元 JP¥"
+        },
+        {
+          "value": "HKD",
+          "label": "港币 HK$"
+        },
+        {
+          "value": "GBP",
+          "label": "英镑 £"
+        }
+      ]
+    },
+    {
+      "key": "fx_rates",
+      "label": "汇率（1 外币 = 多少人民币）",
+      "type": "list",
+      "maxItems": 10,
+      "default": "[{\"currency\":\"USD\",\"rate\":\"7.2\"},{\"currency\":\"EUR\",\"rate\":\"7.8\"},{\"currency\":\"JPY\",\"rate\":\"0.048\"},{\"currency\":\"HKD\",\"rate\":\"0.92\"},{\"currency\":\"GBP\",\"rate\":\"9.1\"}]",
+      "item": [
+        {
+          "key": "currency",
+          "label": "外币",
+          "type": "choice",
+          "default": "USD",
+          "choices": [
+            {
+              "value": "CNY",
+              "label": "人民币 ¥"
+            },
+            {
+              "value": "USD",
+              "label": "美元 $"
+            },
+            {
+              "value": "EUR",
+              "label": "欧元 €"
+            },
+            {
+              "value": "JPY",
+              "label": "日元 JP¥"
+            },
+            {
+              "value": "HKD",
+              "label": "港币 HK$"
+            },
+            {
+              "value": "GBP",
+              "label": "英镑 £"
+            }
+          ]
+        },
+        {
+          "key": "rate",
+          "label": "汇率",
+          "type": "text",
+          "default": "7.2"
+        }
+      ]
+    },
+    {
+      "key": "budget",
+      "label": "月预算（基准货币，0 为不启用）",
+      "type": "text",
+      "default": "0"
+    },
+    {
+      "key": "show_chart",
+      "label": "年度支出图",
+      "type": "choice",
+      "default": "true",
+      "choices": [
+        {
+          "value": "true",
+          "label": "显示"
+        },
+        {
+          "value": "false",
+          "label": "隐藏"
+        }
+      ]
+    },
+    {
+      "key": "remind_days",
+      "label": "提前提醒",
+      "type": "choice",
+      "default": "3",
+      "choices": [
+        {
+          "value": "0",
+          "label": "当天提醒"
+        },
+        {
+          "value": "1",
+          "label": "提前 1 天"
+        },
+        {
+          "value": "3",
+          "label": "提前 3 天"
+        },
+        {
+          "value": "7",
+          "label": "提前 7 天"
+        },
+        {
+          "value": "14",
+          "label": "提前 14 天"
+        }
+      ]
+    },
+    {
+      "key": "keep_overdue",
+      "label": "过期未记已付时",
+      "type": "choice",
+      "default": "false",
+      "choices": [
+        {
+          "value": "false",
+          "label": "自动顺延到下一周期"
+        },
+        {
+          "value": "true",
+          "label": "保留为逾期"
+        }
+      ]
+    },
+    {
+      "key": "show_amount",
+      "label": "金额显示",
+      "type": "choice",
+      "default": "true",
+      "choices": [
+        {
+          "value": "true",
+          "label": "显示金额"
+        },
+        {
+          "value": "false",
+          "label": "隐藏金额"
+        }
+      ]
+    }
+  ]
+}
